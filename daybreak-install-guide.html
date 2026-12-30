@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12142f">
+  <meta name="description" content="Как добавить Daybreak на главный экран iPhone или Android.">
+  <title>Установка Daybreak на телефон</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#0b0d20; --panel:#151832; --panel2:#1b2040;
+      --text:#f7f5ef; --muted:#a9aec9; --gold:#ffc56a;
+      --mint:#82e6c1; --line:rgba(255,255,255,.1);
+    }
+    * { box-sizing:border-box }
+    html { scroll-behavior:smooth }
+    body {
+      margin:0; min-height:100vh; color:var(--text);
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(255,190,103,.18), transparent 38rem),
+        radial-gradient(ellipse at 100% 40%, rgba(110,126,220,.12), transparent 32rem),
+        var(--bg);
+      font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    a { color:inherit }
+    .wrap { width:min(100% - 32px, 760px); margin:auto }
+    header { padding:34px 0 22px; text-align:center }
+    .brand { display:inline-flex; align-items:center; gap:9px; color:var(--gold); font-weight:700; letter-spacing:.14em; font-size:12px; text-transform:uppercase }
+    .sun { width:27px;height:27px;border-radius:50%;background:linear-gradient(145deg,#ffe4a0,#f6a94f);box-shadow:0 0 30px #f4b65b55;position:relative }
+    .sun:after { content:"";position:absolute;inset:-6px;border:1px solid #ffc56a55;border-radius:50% }
+    h1 { font-size:clamp(34px,8vw,54px);line-height:1.04;letter-spacing:-.045em;margin:22px 0 13px }
+    h1 span { color:var(--gold) }
+    .lead { max-width:540px;margin:0 auto;color:var(--muted);font-size:17px }
+    .launch { display:inline-flex;align-items:center;justify-content:center;gap:9px;margin:24px auto 0;padding:14px 21px;border-radius:16px;background:var(--gold);color:#242039;text-decoration:none;font-weight:800;box-shadow:0 9px 30px #ffc56a25 }
+    .launch:active { transform:scale(.98) }
+    .note { margin:18px auto 0;max-width:560px;padding:12px 15px;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:13px }
+    main { padding:18px 0 52px }
+    .switcher { display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px;background:#11142c;border:1px solid var(--line);border-radius:17px;margin:0 0 18px }
+    .switcher button { border:0;border-radius:12px;background:transparent;color:var(--muted);padding:13px 10px;font:inherit;font-weight:750;cursor:pointer }
+    .switcher button[aria-selected="true"] { background:var(--panel2);color:var(--text);box-shadow:inset 0 0 0 1px #ffffff12 }
+    .guide { background:linear-gradient(160deg,#191d3a,#12152d);border:1px solid var(--line);border-radius:23px;padding:clamp(18px,4vw,28px);box-shadow:0 20px 70px #0003 }
+    .guide-head { display:flex;align-items:center;gap:13px;margin-bottom:20px }
+    .device { width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#ffffff0c;font-size:25px }
+    h2 { font-size:23px;letter-spacing:-.025em;margin:0 }
+    .sub { color:var(--muted);font-size:13px;margin-top:2px }
+    ol { list-style:none;padding:0;margin:0;counter-reset:steps }
+    li { counter-increment:steps;display:grid;grid-template-columns:36px 1fr;gap:12px;padding:15px 0;border-top:1px solid var(--line) }
+    li:before { content:counter(steps);width:32px;height:32px;border-radius:11px;display:grid;place-items:center;background:#ffc56a18;color:var(--gold);font-weight:800 }
+    li strong { display:block;margin:1px 0 3px }
+    li p { margin:0;color:var(--muted);font-size:14px }
+    .tip { margin-top:17px;padding:14px 15px;border-radius:15px;background:#82e6c110;border:1px solid #82e6c12a;color:#c9f5e5;font-size:13px }
+    .tip strong { color:var(--mint) }
+    .faq { margin-top:22px }
+    .faq h2 { font-size:19px;margin-bottom:10px }
+    details { border-top:1px solid var(--line);padding:14px 2px }
+    summary { cursor:pointer;font-weight:700 }
+    details p { margin:9px 0 0;color:var(--muted);font-size:14px }
+    footer { padding:0 0 34px;text-align:center;color:#858ba9;font-size:12px }
+    .footer-link { color:var(--gold);text-decoration:none }
+    [hidden] { display:none !important }
+    @media(min-width:650px) { header{padding-top:55px} main{padding-top:24px} }
+    @media(prefers-reduced-motion:no-preference) { .sun{animation:glow 4s ease-in-out infinite alternate} @keyframes glow{to{box-shadow:0 0 42px #f4b65b88}} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="sun" aria-hidden="true"></span> DAYBREAK</div>
+      <h1>Твой день.<br><span>Твой ритм.</span></h1>
+      <p class="lead">Добавь Daybreak на главный экран — и открывай свои цели одним касанием, как обычное приложение.</p>
+      <a class="launch" href="https://koroloki.github.io/DaybreakV2/">Открыть Daybreak <span aria-hidden="true">↗</span></a>
+      <div class="note">Daybreak — веб-приложение. Его не нужно искать в App Store или Google Play: установка происходит прямо из браузера.</div>
+    </header>
+
+    <main>
+      <div class="switcher" role="tablist" aria-label="Выберите устройство">
+        <button id="iosTab" role="tab" aria-selected="true" aria-controls="iosGuide">&nbsp; iPhone</button>
+        <button id="androidTab" role="tab" aria-selected="false" aria-controls="androidGuide">🤖&nbsp; Android</button>
+      </div>
+
+      <section class="guide" id="iosGuide" role="tabpanel" aria-labelledby="iosTab">
+        <div class="guide-head">
+          <div class="device" aria-hidden="true"></div>
+          <div><h2>Установка на iPhone</h2><div class="sub">Через браузер Safari · около 20 секунд</div></div>
+        </div>
+        <ol>
+          <li><div><strong>Открой Daybreak в Safari</strong><p>Нажми кнопку «Открыть Daybreak» выше или введи адрес <b>koroloki.github.io/DaybreakV2</b> в Safari.</p></div></li>
+          <li><div><strong>Нажми «Поделиться»</strong><p>Это значок квадрата со стрелкой вверх в панели Safari.</p></div></li>
+          <li><div><strong>Выбери «На экран Домой»</strong><p>Прокрути список действий вниз. Если пункта нет, найди его через «Изменить действия».</p></div></li>
+          <li><div><strong>Включи «Открывать как веб‑приложение»</strong><p>Если переключатель отображается, оставь его включённым.</p></div></li>
+          <li><div><strong>Нажми «Добавить»</strong><p>Иконка Daybreak появится на главном экране. Теперь запускай приложение прямо с неё.</p></div></li>
+        </ol>
+        <div class="tip"><strong>Важно:</strong> для установки на iPhone используй именно Safari. Если страница открылась внутри Telegram, Instagram или другого приложения, сначала открой её в Safari.</div>
+      </section>
+
+      <section class="guide" id="androidGuide" role="tabpanel" aria-labelledby="androidTab" hidden>
+        <div class="guide-head">
+          <div class="device" aria-hidden="true">🤖</div>
+          <div><h2>Установка на Android</h2><div class="sub">Через Google Chrome · около 20 секунд</div></div>
+        </div>
+        <ol>
+          <li><div><strong>Открой Daybreak в Chrome</strong><p>Нажми кнопку «Открыть Daybreak» выше или введи адрес <b>koroloki.github.io/DaybreakV2</b> в Chrome.</p></div></li>
+          <li><div><strong>Открой меню браузера</strong><p>Нажми на три точки <b>⋮</b> справа от адресной строки.</p></div></li>
+          <li><div><strong>Выбери установку</strong><p>Нажми «Установить приложение» или «Установить и создать ярлык» → «Установить». Название пункта зависит от версии Chrome.</p></div></li>
+          <li><div><strong>Подтверди действие</strong><p>Если появится системное окно, подтверди установку. Иконка Daybreak появится среди приложений и на главном экране.</p></div></li>
+        </ol>
+        <div class="tip"><strong>Не видишь «Установить»?</strong> Открой меню ⋮ → «Добавить на главный экран» или «Создать ярлык» и подтверди добавление. Это создаст значок для быстрого запуска сайта.</div>
+      </section>
+
+      <section class="faq">
+        <h2>Частые вопросы</h2>
+        <details><summary>Это настоящее приложение?</summary><p>Daybreak — веб-приложение, которое запускается через браузер. После добавления на главный экран у него будет собственная иконка, и его можно открывать почти как обычное приложение.</p></details>
+        <details><summary>Нужно ли платить или создавать аккаунт в магазине?</summary><p>Нет. Установка ярлыка или веб-приложения из браузера бесплатна. App Store и Google Play не нужны.</p></details>
+        <details><summary>Нужен ли интернет?</summary><p>Для открытия сайта и загрузки его актуальной версии нужен интернет. Не все функции веб-приложений обязательно работают офлайн.</p></details>
+        <details><summary>Как удалить Daybreak?</summary><p>На iPhone нажми и удерживай иконку на главном экране, затем выбери удаление закладки/веб-приложения. На Android удали приложение через настройки устройства или убери ярлык с главного экрана.</p></details>
+      </section>
+    </main>
+    <footer>
+      <a class="footer-link" href="https://koroloki.github.io/DaybreakV2/">Перейти в Daybreak</a>
+      <div style="margin-top:8px">Сделано для твоего спокойного и осознанного дня.</div>
+    </footer>
+  </div>
+  <script>
+    const iosTab = document.getElementById('iosTab');
+    const androidTab = document.getElementById('androidTab');
+    const iosGuide = document.getElementById('iosGuide');
+    const androidGuide = document.getElementById('androidGuide');
+    function show(which) {
+      const isIOS = which === 'ios';
+      iosTab.setAttribute('aria-selected', String(isIOS));
+      androidTab.setAttribute('aria-selected', String(!isIOS));
+      iosGuide.hidden = !isIOS;
+      androidGuide.hidden = isIOS;
+    }
+    iosTab.addEventListener('click', () => show('ios'));
+    androidTab.addEventListener('click', () => show('android'));
+  </script>
+</body>
+</html>
